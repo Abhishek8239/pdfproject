@@ -33,7 +33,7 @@ async def main():
     print('marks',await p.evaluate("[...document.querySelectorAll('.page p[data-m]')].map(x=>x.dataset.m+x.textContent)"))
     u=await p.evaluate("()=>{const a=document.querySelector('.page').innerHTML;App.cur.ed.undo();const b=document.querySelector('.page').innerHTML;App.cur.ed.redo();return [a!==b,a===document.querySelector('.page').innerHTML]}");print('undo/redo',u)
     await p.click('#back');await p.wait_for_selector('#recent li');await p.click('#recent .o');await p.wait_for_function("App.cur&&App.cur.ed");print('reopened has edit','EDIT' in await p.inner_text('.page'));await p.click('#back')
-    await p.click('[data-new=docx]');await p.wait_for_function("App.cur&&App.cur.ed");await p.click('.page');await p.select_option('#t-paragraph-style','heading 1');await p.keyboard.type('My title');await p.keyboard.press('Enter');await p.keyboard.type('Body');await p.click('text="Numbers"');await p.keyboard.press('Enter');await p.keyboard.type('Two');await p.click('text="Centre"');await p.wait_for_timeout(600);await shot(p,'wordnew');await save(p,'out/new.docx');await p.click('#back')
+    await p.click('[data-new=docx]');await p.wait_for_function("App.cur&&App.cur.ed&&App.cur.rec.name==='Untitled.docx'");await p.click('.page');await p.select_option('#t-paragraph-style','heading 1');await p.keyboard.type('My title');await p.keyboard.press('Enter');await p.keyboard.type('Body');await p.click('text="Numbers"');await p.keyboard.press('Enter');await p.keyboard.type('Two');await p.click('text="Centre"');await p.wait_for_timeout(600);await shot(p,'wordnew');await save(p,'out/new.docx');await p.click('#back')
     # EXCEL
     for f in('a','b'):
       await op(p,f'fx/{f}.xlsx')
@@ -48,7 +48,7 @@ async def main():
       await p.click('.sbar >> text="Sales"');print('undone D8',await p.inner_text('td[data-k=D8]'),repr(await p.inner_text('td[data-k=A9]')));await p.click('#back')
     await op(p,'fx/a.csv');await save(p,'out/noop.csv');print('csv same',open('fx/a.csv','rb').read()==open('out/noop.csv','rb').read(),open('out/noop.csv').read());await cell('B3','x;y,z');await save(p,'out/a.csv');print(open('out/a.csv').read());await shot(p,'csv');await p.click('#back')
     await op(p,'fx/a.yml');await shot(p,'yml');await save(p,'out/a.yml');print('yml same',open('fx/a.yml').read()==open('out/a.yml').read());await p.click('#back')
-    await p.click('[data-new=md]');await p.wait_for_function("App.cur&&App.cur.ed");await p.click('.CodeMirror');await p.keyboard.type('# Hi\n\n<img src=x onerror=alert(1)> **b**');await p.click('text="Preview"');await p.wait_for_selector('.pre h1');print('md',await p.inner_html('.pre'));await p.click('#back')
+    await p.click('[data-new=md]');await p.wait_for_function("App.cur&&App.cur.ed&&App.cur.rec.name==='Untitled.md'");await p.click('.CodeMirror');await p.keyboard.type('# Hi\n\n<img src=x onerror=alert(1)> **b**');await p.click('text="Preview"');await p.wait_for_selector('.pre h1');print('md',await p.inner_html('.pre'));await p.click('#back')
     # PDF
     await op(p,'fx/a.pdf');await p.wait_for_timeout(1200);await shot(p,'pdf')
     async def drag(n,x1,y1,x2,y2):
@@ -61,7 +61,7 @@ async def main():
     await p.evaluate("document.querySelector('#stage').scrollTop=0");await p.wait_for_timeout(600);await shot(p,'pdf2')
     await p.click('[aria-label="Down, page 1"]');await p.click('[aria-label="Delete, page 3"]');await p.click('#tools >> text="Blank page"');await p.wait_for_timeout(500);await p.click('[aria-label="Rotate, page 2"]');await p.wait_for_timeout(500);await save(p,'out/a.pdf')
     await p.click('#back');await p.click('#recent .o >> nth=0');await p.wait_for_function("App.cur&&App.cur.ed");await p.wait_for_timeout(600);print('pdf restored marks',await p.locator('.an').count(),'pages',await p.locator('.pp').count());await p.click('#back')
-    open('fx/x.pptx','wb').write(b'PK\x03\x04\0\0');await p.set_input_files('#file','fx/x.pptx');await p.wait_for_timeout(300);print(await p.inner_text('#toast'))
+    open('fx/x.ppt','wb').write(b'PK\x03\x04\0\0');await p.set_input_files('#file','fx/x.ppt');await p.wait_for_timeout(300);print(await p.inner_text('#toast'))
     q=await page(1280,800,False);await shot(q,'dhome');await op(q,'fx/a.docx');await shot(q,'dword');await q.click('#back');await op(q,'fx/a.xlsx');await q.mouse.move(100,200);await shot(q,'dxl')
     await q.click('td[data-k=B2]');await q.keyboard.down('Shift');await q.click('td[data-k=C7]');await q.keyboard.up('Shift');print(await q.inner_text('.sbar output'));await q.click('td[data-k=A12]');await q.keyboard.type('=1+2');await q.keyboard.press('Enter');print('typed',await q.inner_text('td[data-k=A12]'))
     for v in(p,q):print('overflow',await v.evaluate("document.documentElement.scrollWidth-innerWidth"))

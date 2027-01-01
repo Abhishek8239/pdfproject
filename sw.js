@@ -1,6 +1,6 @@
 /* Offline support, and receiving files from Android's Share menu.
    Change VERSION whenever you change any file, so installed copies update. */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const FILES = [
  "./",
  "app.css",
@@ -34,6 +34,7 @@ const FILES = [
  "manifest.webmanifest",
  "pdfedit.js",
  "sheet.js",
+ "slides.js",
  "text.js",
  "word.js"
 ];
