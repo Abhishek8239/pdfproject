@@ -18,7 +18,7 @@ h2{font-size:18px;font-weight:600;margin:40px 0 14px}
 .openrow{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .big{background:var(--pink);color:#2b0010;font-weight:600;font-size:18px;padding:12px 28px;min-height:54px}
 .hint{color:var(--sky)}@media(hover:none){.hint{display:none}}
-.sheets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,3vw,32px);background:var(--sea2);border-radius:14px;padding:clamp(16px,4vw,40px) clamp(12px,4vw,40px) 14px}
+.sheets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,3vw,32px);background:var(--sea2);border-radius:14px;padding:clamp(16px,4vw,40px) clamp(12px,4vw,40px) 14px}
 .sheets button{padding:0;transition:transform .15s}.sheets button:hover{transform:translateY(-6px)}
 .sheets svg{width:100%;max-width:150px;display:block;margin:auto;stroke:none}
 .sheets b{display:block;padding:10px 0;font-weight:600}
@@ -110,3 +110,20 @@ dialog .row button{padding:0 18px}dialog .row .p{background:var(--pink);color:#2
 .txt .pre>*{max-width:70ch}.txt .pre pre,.txt .pre table{overflow-x:auto;display:block}.txt .pre pre{background:#e4f4fe;padding:12px}.txt .pre td,.txt .pre th{border:1px solid #9fb0be;padding:4px 8px}
 .txt.show .CodeMirror{border-right:2px solid #b9c8d4}
 @media(max-width:700px){.txt.show .CodeMirror{display:none}}
+
+/* PowerPoint */
+.sf{position:relative;overflow:hidden;background:#fff}
+.sl{position:absolute;left:0;top:0;transform-origin:0 0;background:#fff;color:#13202e;overflow:hidden;font-family:Calibri,Carlito,"Hanken Grotesk",sans-serif}
+.sh{position:absolute}.sh.bk,.sh.bk *{pointer-events:none}
+.sh>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sh .cr{position:absolute;inset:0;overflow:hidden}.sh .cr img{position:absolute;max-width:none}
+.sh.ho{display:grid;place-items:center;text-align:center;background:#e4f4fe;border:2px dashed #7d93a6;font-size:20px;color:#2f4a62}
+.sh .tb{position:relative;display:flex;flex-direction:column;min-height:100%;outline:0;white-space:pre-wrap;overflow-wrap:break-word;line-height:1.2;user-select:none;-webkit-user-select:none}
+.sh .tb[contenteditable=true]{user-select:text;-webkit-user-select:text;cursor:text;outline:3px solid #0b5cad}
+.tb p{margin:0;flex:none}.tb p[data-m]::before{content:attr(data-m);display:inline-block;min-width:var(--hang,.9em);text-indent:0;white-space:pre}
+.sh table{border-collapse:collapse;table-layout:fixed}.sh td{padding:0;overflow:hidden}
+.sh.mt{outline:2px dashed #9fb0be}.sh.mt::after{content:attr(data-hint);position:absolute;inset:0;display:grid;place-items:center;color:#5b7083;font-size:30px;text-align:center}
+.sh.pick{outline:3px solid #d01f4f;cursor:move;touch-action:none}
+.sh .hd{position:absolute;right:-13px;bottom:-13px;width:26px;height:26px;background:#d01f4f;border:3px solid #fff;border-radius:50%;cursor:nwse-resize;touch-action:none}
+.show{position:fixed;inset:0;background:#000;z-index:30;overflow:hidden}.show>button{position:absolute;right:12px;bottom:12px;background:#0a2540cc;padding:0 16px}.show .sl{pointer-events:none}
+@media(max-width:600px){.sheets{gap:8px;padding-inline:10px}.sheets b{font-size:15px}}

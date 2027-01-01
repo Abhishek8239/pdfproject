@@ -58,18 +58,19 @@ const App = (() => {
   /* ---------- open ---------- */
   let cur = null;
   const ext = n => (/\.([^.]+)$/.exec(n)?.[1] || '').toLowerCase();
-  const OLD = { doc: 'Word 97 (.doc)', xls: 'Excel 97 (.xls)', ppt: 'PowerPoint', pptx: 'PowerPoint', odt: 'OpenDocument', ods: 'OpenDocument', xlsb: 'binary Excel (.xlsb)', rtf: 'RTF' };
-  const HELP = { doc: ' Save it as .docx first.', xls: ' Save it as .xlsx first.', xlsb: ' Save it as .xlsx first.', rtf: ' Save it as .docx first.' };
+  const OLD = { doc: 'Word 97 (.doc)', xls: 'Excel 97 (.xls)', ppt: 'PowerPoint 97 (.ppt)', odt: 'OpenDocument', ods: 'OpenDocument', xlsb: 'binary Excel (.xlsb)', rtf: 'RTF' };
+  const HELP = { doc: ' Save it as .docx first.', ppt: ' Save it as .pptx first.', xls: ' Save it as .xlsx first.', xlsb: ' Save it as .xlsx first.', rtf: ' Save it as .docx first.' };
   function kindOf(name, b) {
     const e = ext(name);
     if (b[0] === 0x25 && b[1] === 0x50 && b[2] === 0x44 && b[3] === 0x46) return 'pdf';
     if (OLD[e]) throw new Error(`${OLD[e]} files can't be edited here yet.${HELP[e] || ''}`);
     if (['docx', 'docm', 'dotx'].includes(e)) return 'docx';
     if (['xlsx', 'xlsm', 'xltx'].includes(e)) return 'xlsx';
+    if (['pptx', 'pptm', 'ppsx', 'potx'].includes(e)) return 'pptx';
     if (e === 'csv' || e === 'tsv') return 'csv';
     if (e === 'pdf') throw new Error('This file is named .pdf but is not a PDF.');
     const utf16 = (b[0] === 0xff && b[1] === 0xfe) || (b[0] === 0xfe && b[1] === 0xff);
-    if (!utf16 && b.subarray(0, 8000).includes(0)) throw new Error(`.${e || 'this'} files can't be edited here yet. Word, Excel, CSV, PDF and text files work.`);
+    if (!utf16 && b.subarray(0, 8000).includes(0)) throw new Error(`.${e || 'this'} files can't be edited here yet. Word, Excel, PowerPoint, CSV, PDF and text files work.`);
     return 'text';
   }
   const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -114,7 +115,7 @@ const App = (() => {
   async function home() { const t = ++turn; await leave(); if (t !== turn) return; session.set(null); $('ed').hidden = true; $('home').hidden = false; $('stage').replaceChildren(); recent(); }
 
   /* ---------- save ---------- */
-  const OKEXT = 'txt json md docx csv html svg pdf xlsx'.split(' ');
+  const OKEXT = 'txt json md docx pptx csv html svg pdf xlsx'.split(' ');
   async function download(name, bytes) {
     const d = window.claude?.use ? await window.claude.use('downloads') : null;
     if (d) {
@@ -148,7 +149,7 @@ const App = (() => {
   const pick = multi => new Promise(ok => { const i = document.createElement('input'); i.type = 'file'; i.onchange = () => ok(i.files[0]); i.oncancel = () => ok(null); i.click(); });
   const openFind = () => { $('find').hidden = false; $('fq').focus(); };
 
-  const NEW = { docx: 'Untitled.docx', xlsx: 'Untitled.xlsx', pdf: 'Untitled.pdf', md: 'Untitled.md' };
+  const NEW = { docx: 'Untitled.docx', xlsx: 'Untitled.xlsx', pptx: 'Untitled.pptx', pdf: 'Untitled.pdf', md: 'Untitled.md' };
   function start() {
     $('open').onclick = () => $('file').click();
     $('file').onchange = e => { openFile(e.target.files[0]); e.target.value = ''; };
