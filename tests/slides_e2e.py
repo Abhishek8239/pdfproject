@@ -33,6 +33,6 @@ with sync_playwright() as pw:
   p.click('[aria-label="Delete, slide 2"]');p.wait_for_timeout(200);tool('Add slide');p.select_option('#sly',label='Two Content');p.click('dialog .p');p.wait_for_timeout(400);print('n',p.evaluate("App.cur.ed.replace('Key points','Main points',true)"),p.evaluate("App.cur.ed.find('rounded')"));save('out/b.pptx')
   for _ in range(20):p.evaluate("App.cur.ed.undo()")
   p.wait_for_timeout(300);save('out/undone.pptx')
-  tool('Present');p.wait_for_timeout(300);p.screenshot(path='out/show.png');p.click('.show >> text="End show"')
+  tool('Present');p.wait_for_timeout(300);p.screenshot(path='out/show.png');p.click('.slideshow >> text="End show"')
   p.click('#back');p.wait_for_selector('#home:visible');p.click('[data-new=pptx]');p.wait_for_function("App.cur&&App.cur.ed&&App.cur.rec.name=='Untitled.pptx'");p.wait_for_timeout(300);p.screenshot(path='out/new.png')
   t=p.locator('.sf [data-top]').nth(0);t.tap();t.tap();p.keyboard.type('My deck');p.wait_for_timeout(700);tool('Add slide');p.select_option('#sly','1');p.click('dialog .p');p.wait_for_timeout(300);t=p.locator('.sf').nth(1).locator('[data-top]').nth(1);t.tap();t.tap();p.keyboard.type('One');p.keyboard.press('Enter');p.keyboard.type('Two');p.wait_for_timeout(700);p.screenshot(path='out/new2.png');save('out/new.pptx');b.close()
