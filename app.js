@@ -151,7 +151,7 @@ const App = (() => {
 
   const NEW = { docx: 'Untitled.docx', xlsx: 'Untitled.xlsx', pptx: 'Untitled.pptx', pdf: 'Untitled.pdf', md: 'Untitled.md' };
   function start() {
-    $('open').onclick = () => $('file').click();
+    $('open').onclick = $('openin').onclick = () => $('file').click();
     $('file').onchange = e => { openFile(e.target.files[0]); e.target.value = ''; };
     document.querySelectorAll('[data-new]').forEach(b => b.onclick = async () => {
       const k = b.dataset.new;
@@ -165,7 +165,8 @@ const App = (() => {
     $('fall').onclick = () => { if ($('fq').value) toast((cur?.ed?.replace?.($('fq').value, $('fr').value, true) || 0) + ' replaced'); };
     $('fx').onclick = () => { $('find').hidden = true; cur?.ed?.find?.(''); };
     addEventListener('keydown', e => {
-      if (!(e.ctrlKey || e.metaKey) || $('dlg').open || !cur?.ed) return; const k = e.key.toLowerCase();
+      if (!(e.ctrlKey || e.metaKey) || $('dlg').open) return; const k = e.key.toLowerCase();
+      if (k === 'o') { e.preventDefault(); $('file').click(); return; } if (!cur?.ed) return;
       if (k === 's') { e.preventDefault(); save(); }
       else if (k === 'f' && cur.ed.find) { e.preventDefault(); openFind(); }
       else if ((k === 'z' || k === 'y') && !/^(name|f[qr])$/.test(e.target.id) && !e.target.closest?.('.CodeMirror')) { e.preventDefault(); k === 'y' || e.shiftKey ? cur.ed.redo() : cur.ed.undo(); sync(); }

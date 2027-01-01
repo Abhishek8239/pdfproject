@@ -17,6 +17,8 @@ h2{font-size:18px;font-weight:600;margin:40px 0 14px}
 .lead{margin:0 0 26px;color:#d6ebf9;max-width:38em}
 .openrow{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .big{background:var(--pink);color:#2b0010;font-weight:600;font-size:18px;padding:12px 28px;min-height:54px}
+.big{display:inline-flex;align-items:center;gap:12px}.big svg{width:24px;height:24px;flex:none}
+.where{margin:12px 0 0;color:#d6ebf9;max-width:38em}
 .hint{color:var(--sky)}@media(hover:none){.hint{display:none}}
 .sheets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,3vw,32px);background:var(--sea2);border-radius:14px;padding:clamp(16px,4vw,40px) clamp(12px,4vw,40px) 14px}
 .sheets button{padding:0;transition:transform .15s}.sheets button:hover{transform:translateY(-6px)}
