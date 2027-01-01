@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Paperdesk document editor</title>
+<meta name="claude:search" content="Paperdesk is a document editor that runs in the browser. A person opens Word, Excel, CSV, PDF, Markdown, text and code files, edits them on a phone or laptop, and saves them again. Files stay on the device. Dark blue home screen with four drawn paper sheets for starting a new file, plus a recent files list. Also described as an office app, file viewer, PDF annotator or docx and xlsx editor.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a2540">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="home">
+  <div class="wrap">
+    <h1>Open a document, change it, save it</h1>
+    <p class="lead">Word, Excel, CSV, PDF, Markdown, text and code. Files stay on this device.</p>
+    <div class="openrow">
+      <button id="open" class="big">Open a file</button>
+      <input id="file" type="file" hidden aria-label="Choose a file">
+      <span class="hint">or drop one anywhere on this page</span>
+    </div>
+    <h2>Start a new one</h2>
+    <div class="sheets">
+      <button data-new="docx"><svg viewBox="0 0 120 150" aria-hidden="true"><path class="pg" d="M4 4h82l30 30v112H4z"/><path class="fold" d="M86 4v30h30z"/><path class="k" d="M20 30h48"/><path class="l" d="M20 54h80M20 68h80M20 82h62M20 104h80M20 118h44"/></svg><b>Word</b></button>
+      <button data-new="xlsx"><svg viewBox="0 0 120 150" aria-hidden="true"><path class="pg" d="M4 4h82l30 30v112H4z"/><path class="fold" d="M86 4v30h30z"/><path class="f" d="M20 48h80v16H20z"/><path class="l" d="M20 48h80v80H20zM20 64h80M20 80h80M20 96h80M20 112h80M47 48v80M74 48v80"/></svg><b>Excel</b></button>
+      <button data-new="pdf"><svg viewBox="0 0 120 150" aria-hidden="true"><path class="pg" d="M4 4h82l30 30v112H4z"/><path class="fold" d="M86 4v30h30z"/><path class="f" d="M20 50h58v14H20z"/><path class="l" d="M20 57h80M20 76h80"/><path class="k" d="M24 118c10-26 18-22 14-4s12-16 18-10-2 16 10 6 14 6 30-4"/></svg><b>PDF</b></button>
+      <button data-new="md"><svg viewBox="0 0 120 150" aria-hidden="true"><path class="pg" d="M4 4h82l30 30v112H4z"/><path class="fold" d="M86 4v30h30z"/><path class="l" d="M36 54h40M36 70h58M44 86h36M44 102h50M36 118h24"/><path class="k" d="M20 54h6M20 70h6M20 86h6M20 102h6M20 118h6"/></svg><b>Text</b></button>
+    </div>
+    <h2 id="rh" hidden>Recent on this device</h2>
+    <ul id="recent"></ul>
+  </div>
+</main>
+
+<section id="ed" hidden>
+  <header>
+    <button id="back" aria-label="Back to files"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <input id="name" aria-label="File name" spellcheck="false">
+    <button id="undo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6"/></svg></button>
+    <button id="redo" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="M15 7l5 5-5 5M20 12H10a6 6 0 0 0-6 6"/></svg></button>
+    <button id="save">Save</button>
+  </header>
+  <div id="tools" role="toolbar" aria-label="Editing tools"></div>
+  <form id="find" hidden>
+    <input id="fq" placeholder="Find" aria-label="Find"><button>Next</button>
+    <input id="fr" placeholder="Replace with" aria-label="Replace with"><button type="button" id="fone">Replace</button><button type="button" id="fall">All</button>
+    <button type="button" id="fx" aria-label="Close find">Close</button>
+  </form>
+  <div id="stage"></div>
+</section>
+
+<div id="toast" role="status" hidden></div>
+<dialog id="dlg"></dialog>
+<script src="app.js"></script>
+<script src="word.js"></script>
+<script src="sheet.js"></script>
+<script src="pdfedit.js"></script>
+<script src="text.js"></script>
+<script>App.start()</script>
+</body>
+</html>
