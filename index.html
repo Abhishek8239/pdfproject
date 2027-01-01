@@ -17,11 +17,12 @@
     <h1>Open a document, change it, save it</h1>
     <p class="lead">Word, Excel, PowerPoint, CSV, PDF, Markdown, text and code. Files stay on this device.</p>
     <div class="openrow">
-      <button id="open" class="big">Open a file</button>
+      <button id="open" class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5h6l2 3h9v3M3 19l3-8h16l-3 8z"/></svg>Open existing file</button>
       <input id="file" type="file" hidden aria-label="Choose a file">
       <span class="hint">or drop one anywhere on this page</span>
     </div>
-    <h2>Start a new one</h2>
+    <p class="where">Pick a file from your phone or computer, including Downloads and Google Drive if they are set up there.</p>
+    <h2>Or start a new one</h2>
     <div class="sheets">
       <button data-new="docx"><svg viewBox="0 0 120 150" aria-hidden="true"><path class="pg" d="M4 4h82l30 30v112H4z"/><path class="fold" d="M86 4v30h30z"/><path class="k" d="M20 30h48"/><path class="l" d="M20 54h80M20 68h80M20 82h62M20 104h80M20 118h44"/></svg><b>Word</b></button>
       <button data-new="xlsx"><svg viewBox="0 0 120 150" aria-hidden="true"><path class="pg" d="M4 4h82l30 30v112H4z"/><path class="fold" d="M86 4v30h30z"/><path class="f" d="M20 48h80v16H20z"/><path class="l" d="M20 48h80v80H20zM20 64h80M20 80h80M20 96h80M20 112h80M47 48v80M74 48v80"/></svg><b>Excel</b></button>
@@ -38,6 +39,7 @@
   <header>
     <button id="back" aria-label="Back to files"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <input id="name" aria-label="File name" spellcheck="false">
+    <button id="openin" aria-label="Open another file"><svg viewBox="0 0 24 24"><path d="M3 19V5h6l2 3h9v3M3 19l3-8h16l-3 8z"/></svg></button>
     <button id="undo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6"/></svg></button>
     <button id="redo" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="M15 7l5 5-5 5M20 12H10a6 6 0 0 0-6 6"/></svg></button>
     <button id="save">Save</button>

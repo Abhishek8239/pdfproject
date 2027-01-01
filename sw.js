@@ -1,6 +1,6 @@
 /* Offline support, and receiving files from Android's Share menu.
    Change VERSION whenever you change any file, so installed copies update. */
-const VERSION = 'v2';
+const VERSION = 'v3';
 const FILES = [
  "./",
  "app.css",
